@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The General Ledger — Sales & Revenue Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ledger">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <p class="eyebrow">Book No. 01 — Fiscal Year 2026</p>
+      <h1>The General Ledger</h1>
+      <p class="subtitle">Sales &amp; Revenue Analysis</p>
+    </div>
+    <div class="masthead-right">
+      <label class="import-btn" for="csvInput">
+        <span>Import ledger (.csv)</span>
+        <input type="file" id="csvInput" accept=".csv" hidden>
+      </label>
+      <button class="reset-btn" id="resetSample">Reset to sample data</button>
+      <p class="file-status" id="fileStatus">Showing sample data — 6 products, 180 days</p>
+    </div>
+  </header>
+
+  <!-- Filter / Slicer strip -->
+  <section class="filter-strip" aria-label="Filters">
+    <div class="filter-group">
+      <label for="startDate">From</label>
+      <input type="date" id="startDate">
+    </div>
+    <div class="filter-group">
+      <label for="endDate">To</label>
+      <input type="date" id="endDate">
+    </div>
+    <div class="filter-group slicer-group">
+      <span class="filter-label">Category</span>
+      <div class="slicer" id="categorySlicer"></div>
+    </div>
+    <div class="filter-group slicer-group">
+      <span class="filter-label">Region</span>
+      <div class="slicer" id="regionSlicer"></div>
+    </div>
+    <button class="clear-btn" id="clearFilters">Clear filters</button>
+  </section>
+
+  <!-- KPI Row -->
+  <section class="kpi-row" id="kpiRow" aria-label="Key performance indicators">
+    <!-- populated by JS -->
+  </section>
+
+  <!-- Charts Grid -->
+  <section class="charts-grid">
+    <div class="ledger-card span-8">
+      <div class="card-head">
+        <h2>Revenue Over Time</h2>
+        <span class="card-note" id="trendNote">Monthly totals</span>
+      </div>
+      <canvas id="trendChart" height="110"></canvas>
+    </div>
+
+    <div class="ledger-card span-4">
+      <div class="card-head">
+        <h2>Revenue by Category</h2>
+        <span class="card-note">Share of total</span>
+      </div>
+      <canvas id="categoryChart" height="150"></canvas>
+    </div>
+
+    <div class="ledger-card span-6">
+      <div class="card-head">
+        <h2>Top Performing Products</h2>
+        <span class="card-note">By revenue</span>
+      </div>
+      <canvas id="productChart" height="140"></canvas>
+    </div>
+
+    <div class="ledger-card span-6">
+      <div class="card-head">
+        <h2>Revenue by Region</h2>
+        <span class="card-note">Comparative totals</span>
+      </div>
+      <canvas id="regionChart" height="140"></canvas>
+    </div>
+  </section>
+
+  <!-- Detail Table -->
+  <section class="ledger-card table-card">
+    <div class="card-head">
+      <h2>Entry Detail</h2>
+      <span class="card-note" id="tableNote">Top 12 rows by revenue, filtered</span>
+    </div>
+    <div class="table-wrap">
+      <table id="detailTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Region</th>
+            <th class="num">Units</th>
+            <th class="num">Revenue</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="ledger-footer">
+    <p>Balances struck automatically as filters change · Data held in‑browser only, nothing leaves this page</p>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
